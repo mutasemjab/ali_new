@@ -8,9 +8,19 @@
         <h1 class="page-title">Edit Product</h1>
         <p class="page-sub">{{ $product->name }}</p>
     </div>
-    <a href="{{ $returnTo ?: route('store.products.index') }}" class="btn-outline-sm">
-        <i class="bi bi-arrow-right"></i> Back to List
-    </a>
+    <div class="d-flex align-items-center gap-3">
+        <form action="{{ route('store.products.toggle', $product->id) }}" method="POST">
+            @csrf
+            <div class="form-check form-switch mb-0">
+                <input type="checkbox" class="form-check-input" role="switch"
+                    {{ $product->active ? 'checked' : '' }} onchange="this.form.submit()">
+                <label class="form-check-label">{{ $product->active ? 'Active' : 'Inactive' }}</label>
+            </div>
+        </form>
+        <a href="{{ $returnTo ?: route('store.products.index') }}" class="btn-outline-sm">
+            <i class="bi bi-arrow-right"></i> Back to List
+        </a>
+    </div>
 </div>
 
 @if($errors->any())
